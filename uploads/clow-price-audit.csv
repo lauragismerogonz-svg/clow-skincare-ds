@@ -1,0 +1,48 @@
+id,brand,name,handle,mock_price,shopify_price,diff,status
+pr1,Round Lab,"1025 Dokdo Cleansing Oil",1025-dokdo-cleansing-oil,23.95,23.95,0,ok
+pr2,Anua,"Heartleaf Cleansing Oil",anua-heartleaf-pore-control-cleansing-oil,21.95,19.95,-2,diff
+pr3,Torriden,"Dive-In Low Molecular HA Serum",torriden-dive-in-hyaluronic-acid-serum,17.95,23.95,6,diff
+pr4,Dr. Althea,"345 Relief Cream",dr-althea-345-relief-cream,25.95,25.95,0,ok
+pr5,Anua,"Azelaic Acid 10 Serum",anua-azelaic-acid-10-hyaluron-redness-soothing-serum,24.95,26.95,2,diff
+pr6,Innisfree,"Super Volcanic Pore Clay Mask",innisfree-super-volcanic-pore-clay-mask,18.95,21.95,3,diff
+pr7,Medicube,"PDRN Pink Peptide Glow Serum",medicube-pdrn-pink-peptide-glow-serum,29.95,21.95,-8,diff
+pr8,SKIN1004,"Madagascar Centella Hyalu-Cica Cream",skin1004-madagascar-centella-soothing-cream,22.95,21.95,-1,diff
+pr9,Purito,"Centella Recovery Eye Cream",purito-wonder-releaf-centella-eye-cream,16.95,16.95,0,ok
+pr10,Arencia,"Fresh Green Clay Mask",arencia-fresh-green-rice-mochi-cleanser,27.95,21.95,-6,diff
+pr11,LANEIGE,"Lip Sleeping Mask Berry",laneige-lip-sleeping-mask,19.95,24.95,5,diff
+pr13,Torriden,"Dive-In Low Molecular HA Soothing Cream",torriden-dive-in-low-molecular-hyaluronic-acid-soothing-cream,19.95,22.95,3,diff
+pr14,VT Cosmetics,"Reedle Shot 100",reedle-shot-100,31.95,31.95,0,ok
+pr15,SKIN1004,"Hyalu-Cica Brightening Toner",skin1004-madagascar-centella-hyalu-cica-brightening-toner,18.95,20.95,2,diff
+pr16,AXIS-Y,"PHA Resurfacing Glow Peel",pha-resurfacing-glow-peel,24.95,19.95,-5,diff
+pr17,Aestura,"Atobarrier 365 Cream",aestura-atobarrier-365-cream,28.95,37.95,9,diff
+pr18,Celimax,"The Vita-A Retinal Shot Booster",celimax-the-vita-a-retinal-shot-tightening-booster,29.95,19.95,-10,diff
+pr19,Centellian 24,"Madeca Cream Time Reverse",madeca-cream-time-reverse,32.95,20.95,-12,diff
+pr20,LANEIGE,"Water Sleeping Mask",la-neige-water-sleeping-mask,23.95,26.95,3,diff
+pr21,Numbuzin,"No.5+ Vitamin-Niacinamide Pads",no-5-glutathione-vitamin-concentrated-toner-pads,27.95,22.95,-5,diff
+pr22,LANEIGE,"Lip Glowy Balm · Milky Way",laneige-lip-glowy-balm,21.95,19.95,-2,diff
+pr23,LANEIGE,"Lip Glowy Balm · Pink Supernova",laneige-lip-glowy-balm,21.95,19.95,-2,diff
+pr24,AXIS-Y,"Glass Skin Duo Set",glass-skin-duo-set,34.95,30.95,-4,diff
+pr25,Yunjac,"Skin Perfecting Protective Base Prep",skin-perfecting-protective-base,26.95,29.95,3,diff
+pr26,Skinfood,"Carrot Carotene Calming Water Pad",skinfood-carrot-carotene-calming-water-pad,17.95,25.95,8,diff
+pr27,Shiseido Fino,"Premium Touch Shampoo",fino-premium-touch-shampoo,18.95,25.95,7,diff
+pr28,Shiseido Fino,"Premium Touch Hair Mask",fino-premium-touch-hair-mask,13.95,21.95,8,diff
+pr29,AXIS-Y,"Vegan Collagen Eye Serum",axis-y-vegan-collagen-eye-serum,23.95,18.95,-5,diff
+pr30,SKIN1004,"Madagascar Centella Water-Fit Sun Serum SPF50",skin1004-hyalu-cica-water-fit-sun-serum-uv,20.95,19.95,-1,diff
+pr31,Some By Mi,"Micro Pin Spot Patch",some-by-mi-micro-pin-spot-patch,8.95,9.95,1,diff
+pr32,Goodal,"Green Tangerine Vita-C Eye Gel Patch",goodal-green-tangerine-vita-c-eye-gel-patch,21.95,21.95,0,ok
+pr33,Torriden,"Dive-In Low Molecular HA Mask (10pcs)",torriden-dive-in-low-molecular-hyaluronic-acid-mask,16.95,3.95,-13,diff
+pr34,Beplain,"Red Bean Collagen Pack To Foam Cleanser",beplain-red-bean-collagen-pack-to-foam-cleanser,14.95,25.95,11,diff
+pr35,Pyunkang Yul,"ACNE Spot Patch Super Thin",pyunkang-yul-acne-spot-patch-super-thin,6.95,3.95,-3,diff
+pr36,Mixsoon,"Cica-Hyal Hydrogel Eye Patch",mixsoon-cica-hyal-hydrogel-eye-patch,22.95,25.95,3,diff
+pr37,Torriden,"Dive-In Low Molecular HA Soothing Cream (Jar)",torriden-dive-in-hyaluronic-cream,21.95,22.95,1,diff
+pr38,PoreXsome,"ReDRN Exosome Ampoule",dr-nineteen-porexsome-readyrn-exosome-ampoule,38.95,54.95,16,diff
+pr39,SKIN1004,"Madagascar Centella Asiatica Ampoule 55ml",madagascar-centella-ampoule,27.95,15.95,-12,diff
+pr40,SKIN1004,"Madagascar Centella Asiatica Ampoule 100ml",madagascar-centella-ampoule,42.95,24.95,-18,diff
+pr41,VT Cosmetics,"Reedle Shot 300 2-STEP Mask",vt-cosmetics-reedle-shot-300-2-step-mask,38.95,5.95,-33,diff
+pr42,Medicube,"PDRN Pink Peptide Eye Cream",medicube-pdrn-pink-peptide-eye-cream,36.95,20.95,-16,diff
+pr43,Round Lab,"Birch Juice Hand Cream",birch-juice-hand-cream,11.95,11.95,0,ok
+pr44,Round Lab,"Birch Juice Moisturizing Sun Cream SPF50+ PA++++",round-lab-birch-mild-up-sunscreen-spf50,22.95,24.95,2,diff
+pr45,Mixsoon,"Glacier Water Hyaluronic Acid Serum",mixsoon-glacier-water-hyaluronic-acid-serum,29.95,19.95,-10,diff
+pr46,Numbuzin,"No.3 Super Glowing Essence Toner",numbuzin-no-3-super-glowing-essence-toner,25.95,19.95,-6,diff
+pr47,Mary&May,"Niacinamide + Chaenomeles Sinensis Serum",mary-may-niacinamide-chaenomeles-serum,19.95,16.95,-3,diff
+pr48,ilso,"Natural Mild Clear Nose Pack",natural-mild-clear-nose-pack,8.95,14.95,6,diff

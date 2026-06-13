@@ -1,0 +1,514 @@
+<!doctype html>
+<!-- @dsCard group="UI Kit — Website" name="Catalogue · révision des prix" subtitle="48 produits + 5 packs à vérifier" viewport="1200x800" -->
+<html lang="fr"><head><meta charset="utf-8"><title>Clow · Révision des prix</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500&family=Hanken+Grotesk:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap');
+:root{--espresso:#51361f;--espresso-deep:#2e1d0e;--mocha:#7a5c41;--latte:#a9886a;--sand:#e2d4be;--almond:#ece3d3;--cream:#f2f1ec;--cream-warm:#f6f1e9;--border:#e3d8c6;--surface:#faf8f3;--sale:#a8493f;--success:#5f7d56;}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--espresso-deep);font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:14px;line-height:1.5}
+header{background:var(--espresso);color:#f4ece1;padding:32px 40px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+header h1{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:34px;margin:0;letter-spacing:-0.01em}
+header p{margin:6px 0 0;font-size:13.5px;color:#cdb79f;max-width:680px}
+.tools{display:flex;gap:10px;flex-wrap:wrap}
+.btn{font:600 13px 'Hanken Grotesk',sans-serif;border:1px solid rgba(244,236,225,.35);background:transparent;color:#f4ece1;padding:9px 16px;border-radius:999px;cursor:pointer}
+.btn.primary{background:#f4ece1;color:var(--espresso);border-color:#f4ece1}
+main{max-width:1200px;margin:0 auto;padding:28px 40px 60px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px 18px}
+.stat .n{font-family:'Cormorant Garamond',serif;font-size:30px;color:var(--espresso);line-height:1}
+.stat .l{font-size:12px;color:var(--latte);text-transform:uppercase;letter-spacing:.12em;margin-top:6px}
+table{width:100%;border-collapse:separate;border-spacing:0;background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+thead th{background:var(--cream-warm);text-align:left;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mocha);font-weight:600;padding:14px 14px;border-bottom:1px solid var(--border)}
+tbody td{padding:14px;border-bottom:1px solid var(--border);vertical-align:middle}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:var(--cream-warm)}
+tr.pack{background:#f6efe6}
+img{width:56px;height:56px;border-radius:8px;object-fit:contain;background:#fff;border:1px solid var(--border);padding:4px}
+.brand{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--latte)}
+.name{font-size:14px;font-weight:600;color:var(--espresso-deep);line-height:1.3}
+.contents{margin-top:4px;display:flex;gap:4px;flex-wrap:wrap}
+.contents span{font-size:10.5px;background:var(--almond);color:var(--mocha);padding:2px 7px;border-radius:99px}
+.price{font-family:'Geist Mono',monospace;font-size:14px;font-weight:600;color:var(--espresso)}
+.price s{color:var(--latte);font-weight:400;font-size:12.5px}
+.mono{font-family:'Geist Mono',monospace;font-size:11.5px;color:var(--latte)}
+input[type=text]{font:500 13px 'Geist Mono',monospace;width:120px;padding:8px 10px;border:1px solid var(--border);border-radius:8px;background:var(--cream)}
+input[type=text]:focus{outline:none;border-color:var(--espresso);background:#fff}
+.section-title{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:26px;color:var(--espresso-deep);margin:36px 0 12px;letter-spacing:-0.01em}
+.note{background:#f1ddd6;border-left:3px solid var(--sale);padding:12px 18px;border-radius:10px;font-size:13.5px;color:var(--mocha);margin:24px 0}
+.note strong{color:var(--sale)}
+</style></head><body>
+<header>
+  <div>
+    <h1>Révision des prix · Catalogue Clow</h1>
+    <p>Saisis le bon prix dans la colonne <em>Prix correct</em>. Quand t'as fini, clique <strong>Exporter</strong> et envoie-moi le fichier — je propage les corrections en une passe.</p>
+  </div>
+  <div class="tools">
+    <button class="btn" onclick="loadDraft()">Charger brouillon</button>
+    <button class="btn primary" onclick="exportFixes()">Exporter les corrections</button>
+  </div>
+</header>
+<main>
+  <div class="stats">
+    <div class="stat"><div class="n">48</div><div class="l">Produits</div></div>
+    <div class="stat"><div class="n">5</div><div class="l">Coffrets</div></div>
+    <div class="stat"><div class="n">27</div><div class="l">Marques</div></div>
+    <div class="stat"><div class="n" id="fixCount">0</div><div class="l">Prix corrigés</div></div>
+  </div>
+  <div class="note"><strong>Note :</strong> seuls les prix que tu remplis dans la colonne « Prix correct » seront pris en compte. Laisse vide ceux qui sont déjà bons.</div>
+
+  <h2 class="section-title">Produits</h2>
+  <table>
+    <thead><tr><th>Visuel</th><th>ID</th><th>Marque & nom</th><th>Catégorie</th><th>Prix actuel</th><th>Prix correct</th></tr></thead>
+    <tbody>
+  <tr data-id="pr1">
+    <td><img loading="lazy" decoding="async" src="../assets/products/rloil.jpg" alt="1025 Dokdo Cleansing Oil"></td>
+    <td><span class="mono">pr1</span></td>
+    <td><div class="brand">Round Lab</div><div class="name">1025 Dokdo Cleansing Oil</div></td>
+    <td>Démaquillants &amp; Nettoyants</td>
+    <td class="price">€23,95<br><s>€26,95</s></td>
+    <td class="fix"><input type="text" placeholder="prix correct (ex. 19,95)"></td>
+  </tr>
+  <tr data-id="pr2">
+    <td><img loading="lazy" decoding="async" src="../assets/products/anuaoil.jpg" alt="Heartleaf Cleansing Oil"></td>
+    <td><span class="mono">pr2</span></td>
+    <td><div class="brand">Anua</div><div class="name">Heartleaf Cleansing Oil</div></td>
+    <td>Démaquillants &amp; Nettoyants</td>
+    <td class="price">€21,95</td>
+    <td class="fix"><input type="text" placeholder="prix correct (ex. 19,95)"></td>
+  </tr>
+  <tr data-id="pr3">
+    <td><img loading="lazy" decoding="async" src="../assets/products/torr.jpg" alt="Dive-In Low Molecular HA Serum"></td>
+    <td><span class="mono">pr3</span></td>
+    <td><div class="brand">Torriden</div><div class="name">Dive-In Low Molecular HA Serum</div></td>
+    <td>Ampoules &amp; Sérums</td>
+    <td class="price">€17,95</td>
+    <td class="fix"><input type="text" placeholder="prix correct (ex. 19,95)"></td>
+  </tr>
+  <tr data-id="pr4">
+    <td><img loading="lazy" decoding="async" src="../assets/products/althea.jpg" alt="345 Relief Cream"></td>
+    <td><span class="mono">pr4</span></td>
+    <td><div class="brand">Dr. Althea</div><div class="name">345 Relief Cream</div></td>
+    <td>Crèmes</td>
+    <td class="price">€25,95</td>
+    <td class="fix"><input type="text" placeholder="prix correct (ex. 19,95)"></td>
+  </tr>
+  <tr data-id="pr5">
+    <td><img loading="lazy" decoding="async" src="../assets/products/azelaic.jpg" alt="Azelaic Acid 10 Serum"></td>
+    <td><span class="mono">pr5</span></td>
+    <td><div class="brand">Anua</div><div class="name">Azelaic Acid 10 Serum</div></td>
+    <td>Ampoules &amp; Sérums</td>
+    <td class="price">€24,95<br><s>€27,95</s></td>
+    <td class="fix"><input type="text" placeholder="prix correct (ex. 19,95)"></td>
+  </tr>
+  <tr data-id="pr6">
+    <td><img loading="lazy" decoding="async" src="../assets/products/innis.jpg" alt="Super Volcanic Pore Clay Mask"></td>
+    <td><span class="mono">pr6</span></td>
+    <td><div class="brand">Innisfree</div><div class="name">Super Volcanic Pore Clay Mask</div></td>
+    <td>Gommages &amp; Masques</td>
+    <td class="price">€18,95</td>
+    <td class="fix"><input type="text" placeholder="prix correct (ex. 19,95)"></td>
+  </tr>
+  <tr data-id="pr7">
+    <td><img loading="lazy" decoding="async" src="../assets/products/medicube.jpg" alt="PDRN Pink Peptide Glow Serum"></td>
+    <td><span class="mono">pr7</span></td>
+    <td><div class="brand">Medicube</div><div class="name">PDRN Pink Peptide Glow Serum</div></td>
+    <td>Ampoules &amp; Sérums</td>
+    <td class="price">€29,95<br><s>€33,95</s></td>
+    <td class="fix"><input type="text" placeholder="prix correct (ex. 19,95)"></td>
+  </tr>
+  <tr data-id="pr8">
+    <td><img loading="lazy" decoding="async" src="../assets/products/skin1004.jpg" alt="Madagascar Centella Hyalu-Cica Cream"></td>
+    <td><span class="mono">pr8</span></td>
+    <td><div class="brand">SKIN1004</div><div class="name">Madagascar Centella Hyalu-Cica Cream</div></td>
+    <td>Crèmes</td>
+    <td class="price">€22,95</td>
+    <td class="fix"><input type="text" placeholder="prix correct (ex. 19,95)"></td>
+  </tr>
+  <tr data-id="pr9">
+    <td><img loading="lazy" decoding="async" src="../assets/products/purito.jpg" alt="Centella Recovery Eye Cream"></td>
+    <td><span class="mono">pr9</span></td>
+    <td><div class="brand">Purito</div><div class="name">Centella Recovery Eye Cream</div></td>
+    <td>Crèmes</td>
+    <td class="price">€16,95</td>
+    <td class="fix"><input type="text" placeholder="prix correct (ex. 19,95)"></td>
+  </tr>
+  <tr data-id="pr10">
+    <td><img loading="lazy" decoding="async" src="../assets/products/arenciamask.jpg" alt="Fresh Green Clay Mask"></td>
+    <td><span class="mono">pr10</span></td>
+    <td><div class="brand">Arencia</div><div class="name">Fresh Green Clay Mask</div></td>
+    <td>Gommages &amp; Masques</td>
+    <td class="price">€27,95</td>
+    <td class="fix"><input type="text" placeholder="prix correct (ex. 19,95)"></td>
+  </tr>
+  <tr data-id="pr11">
+    <td><img loading="lazy" decoding="async" src="../assets/products/liplaneige.jpg" alt="Lip Sleeping Mask Berry"></td>
+    <td><span class="mono">pr11</span></td>
+    <td><div class="brand">LANEIGE</div><div class="name">Lip Sleeping Mask Berry</div></td>
+    <td>Lèvres</td>
+    <td class="price">€19,95</td>
+    <td class="fix"><input type="text" placeholder="prix correct (ex. 19,95)"></td>
+  </tr>
+  <tr data-id="pr12">
+    <td><img loading="lazy" decoding="async" src="../assets/products/birchpad.jpg" alt="Birch Juice Moisturizing Pad"></td>
+    <td><span class="mono">pr12</span></td>
+    <td><div class="brand">Round Lab</div><div class="name">Birch Juice Moisturizing Pad</div></td>
+    <td>Lotions</td>
+    <td class="price">€23,95<br><s>€26,95</s></td>
+    <td class="fix"><input type="text" placeholder="prix correct (ex. 19,95)"></td>
+  </tr>
+  <tr data-id="pr13">
+    <td><img loading="lazy" decoding="async" src="../assets/products/torrcream.jpg" alt="Dive-In Low Molecular HA Soothing Cream"></td>
+    <td><span class="mono">pr13</span></td>
+    <td><div class="brand">Torriden</div><div class="name">Dive-In Low Molecular HA Soothing Cream</div></td>
+    <td>Crèmes</td>
+    <td class="price">€19,95</td>
+    <td class="fix"><input type="text" placeholder="prix correct (ex. 19,95)"></td>
+  </tr>
+  <tr data-id="pr14">
+    <td><img loading="lazy" decoding="async" src="../assets/products/vtreedle.jpg" alt="Reedle Shot 100"></td>
+    <td><span class="mono">pr14</span></td>
+    <td><div class="brand">VT Cosmetics</div><div class="name">Reedle Shot 100</div></td>
+    <td>Ampoules &amp; Sérums</td>
+    <td class="price">€31,95</td>
+    <td class="fix"><input type="text" placeholder="prix correct (ex. 19,95)"></td>
+  </tr>
+  <tr data-id="pr15">
+    <td><img loading="lazy" decoding="async" src="../assets/products/s1004toner.jpg" alt="Hyalu-Cica Brightening Toner"></td>
+    <td><span class="mono">pr15</span></td>
+    <td><div class="brand">SKIN1004</div><div class="name">Hyalu-Cica Brightening Toner</div></td>
+    <td>Lotions</td>
+    <td class="price">€18,95</td>
+    <td class="fix"><input type="text" placeholder="prix correct (ex. 19,95)"></td>
+  </tr>
+  <tr data-id="pr16">
+    <td><img loading="lazy" decoding="async" src="../assets/products/axispeel.jpg" alt="PHA Resurfacing Glow Peel"></td>
+    <td><span class="mono">pr16</span></td>
+    <td><div class="brand">AXIS-Y</div><div class="name">PHA Resurfacing Glow Peel</div></td>
+    <td>Gommages &amp; Masques</td>
+    <td class="price">€24,95</td>
+    <td class="fix"><input type="text" placeholder="prix correct (ex. 19,95)"></td>
+  </tr>
+  <tr data-id="pr17">
+    <td><img loading="lazy" decoding="async" src="../assets/products/atobarrier.jpg" alt="Atobarrier 365 Cream"></td>
+    <td><span class="mono">pr17</span></td>
+    <td><div class="brand">Aestura</div><div class="name">Atobarrier 365 Cream</div></td>
+    <td>Crèmes</td>
+    <td class="price">€28,95</td>
+    <td class="fix"><input type="text" placeholder="prix correct (ex. 19,95)"></td>
+  </tr>
+  <tr data-id="pr18">
+    <td><img loading="lazy" decoding="async" src="../assets/products/celimax.jpg" alt="The Vita-A Retinal Shot Booster"></td>
+    <td><span class="mono">pr18</span></td>
+    <td><div class="brand">Celimax</div><div class="name">The Vita-A Retinal Shot Booster</div></td>
+    <td>Ampoules &amp; Sérums</td>
+    <td class="price">€29,95<br><s>€34,95</s></td>
+    <td class="fix"><input type="text" placeholder="prix correct (ex. 19,95)"></td>
+  </tr>
+  <tr data-id="pr19">
+    <td><img loading="lazy" decoding="async" src="../assets/products/madeca.jpg" alt="Madeca Cream Time Reverse"></td>
+    <td><span class="mono">pr19</span></td>
+    <td><div class="brand">Centellian 24</div><div class="name">Madeca Cream Time Reverse</div></td>
+    <td>Crèmes</td>
+    <td class="price">€32,95</td>
+    <td class="fix"><input type="text" placeholder="prix correct (ex. 19,95)"></td>
+  </tr>
+  <tr data-id="pr20">
+    <td><img loading="lazy" decoding="async" src="../assets/products/watermask.jpg" alt="Water Sleeping Mask"></td>
+    <td><span class="mono">pr20</span></td>
+    <td><div class="brand">LANEIGE</div><div class="name">Water Sleeping Mask</div></td>
+    <td>Gommages &amp; Masques</td>
+    <td class="price">€23,95</td>
+    <td class="fix"><input type="text" placeholder="prix correct (ex. 19,95)"></td>
+  </tr>
+  <tr data-id="pr21">
+    <td><img loading="lazy" decoding="async" src="../assets/products/numbu5.jpg" alt="No.5+ Vitamin-Niacinamide Pads"></td>
+    <td><span class="mono">pr21</span></td>
+    <td><div class="brand">Numbuzin</div><div class="name">No.5+ Vitamin-Niacinamide Pads</div></td>
+    <td>Lotions</td>
+    <td class="price">€27,95</td>
+    <td class="fix"><input type="text" placeholder="prix correct (ex. 19,95)"></td>
+  </tr>
+  <tr data-id="pr22">
+    <td><img loading="lazy" decoding="async" src="../assets/products/lipmilky.jpg" alt="Lip Glowy Balm · Milky Way"></td>
+    <td><span class="mono">pr22</span></td>
+    <td><div class="brand">LANEIGE</div><div class="name">Lip Glowy Balm · Milky Way</div></td>
+    <td>Lèvres</td>
+    <td class="price">€21,95</td>
+    <td class="fix"><input type="text" placeholder="prix correct (ex. 19,95)"></td>
+  </tr>
+  <tr data-id="pr23">
+    <td><img loading="lazy" decoding="async" src="../assets/products/lippink.jpg" alt="Lip Glowy Balm · Pink Supernova"></td>
+    <td><span class="mono">pr23</span></td>
+    <td><div class="brand">LANEIGE</div><div class="name">Lip Glowy Balm · Pink Supernova</div></td>
+    <td>Lèvres</td>
+    <td class="price">€21,95</td>
+    <td class="fix"><input type="text" placeholder="prix correct (ex. 19,95)"></td>
+  </tr>
+  <tr data-id="pr24">
+    <td><img loading="lazy" decoding="async" src="../assets/products/axisduo.jpg" alt="Glass Skin Duo Set"></td>
+    <td><span class="mono">pr24</span></td>
+    <td><div class="brand">AXIS-Y</div><div class="name">Glass Skin Duo Set</div></td>
+    <td>Ampoules &amp; Sérums</td>
+    <td class="price">€34,95<br><s>€42,95</s></td>
+    <td class="fix"><input type="text" placeholder="prix correct (ex. 19,95)"></td>
+  </tr>
+  <tr data-id="pr25">
+    <td><img loading="lazy" decoding="async" src="../assets/products/yunjac.jpg" alt="Skin Perfecting Protective Base Prep"></td>
+    <td><span class="mono">pr25</span></td>
+    <td><div class="brand">Yunjac</div><div class="name">Skin Perfecting Protective Base Prep</div></td>
+    <td>Teint</td>
+    <td class="price">€26,95</td>
+    <td class="fix"><input type="text" placeholder="prix correct (ex. 19,95)"></td>
+  </tr>
+  <tr data-id="pr26">
+    <td><img loading="lazy" decoding="async" src="../assets/products/carrotpad.jpg" alt="Carrot Carotene Calming Water Pad"></td>
+    <td><span class="mono">pr26</span></td>
+    <td><div class="brand">Skinfood</div><div class="name">Carrot Carotene Calming Water Pad</div></td>
+    <td>Lotions</td>
+    <td class="price">€17,95</td>
+    <td class="fix"><input type="text" placeholder="prix correct (ex. 19,95)"></td>
+  </tr>
+  <tr data-id="pr27">
+    <td><img loading="lazy" decoding="async" src="../assets/products/finoShampoo.jpg" alt="Premium Touch Shampoo"></td>
+    <td><span class="mono">pr27</span></td>
+    <td><div class="brand">Shiseido Fino</div><div class="name">Premium Touch Shampoo</div></td>
+    <td>Cheveux</td>
+    <td class="price">€18,95</td>
+    <td class="fix"><input type="text" placeholder="prix correct (ex. 19,95)"></td>
+  </tr>
+  <tr data-id="pr28">
+    <td><img loading="lazy" decoding="async" src="../assets/products/finoMask.jpg" alt="Premium Touch Hair Mask"></td>
+    <td><span class="mono">pr28</span></td>
+    <td><div class="brand">Shiseido Fino</div><div class="name">Premium Touch Hair Mask</div></td>
+    <td>Cheveux</td>
+    <td class="price">€13,95</td>
+    <td class="fix"><input type="text" placeholder="prix correct (ex. 19,95)"></td>
+  </tr>
+  <tr data-id="pr29">
+    <td><img loading="lazy" decoding="async" src="../assets/products/axisYeye.jpg" alt="Vegan Collagen Eye Serum"></td>
+    <td><span class="mono">pr29</span></td>
+    <td><div class="brand">AXIS-Y</div><div class="name">Vegan Collagen Eye Serum</div></td>
+    <td>Ampoules &amp; Sérums</td>
+    <td class="price">€23,95</td>
+    <td class="fix"><input type="text" placeholder="prix correct (ex. 19,95)"></td>
+  </tr>
+  <tr data-id="pr30">
+    <td><img loading="lazy" decoding="async" src="../assets/products/s1004sun.jpg" alt="Madagascar Centella Water-Fit Sun Serum SPF50"></td>
+    <td><span class="mono">pr30</span></td>
+    <td><div class="brand">SKIN1004</div><div class="name">Madagascar Centella Water-Fit Sun Serum SPF50</div></td>
+    <td>Solaires</td>
+    <td class="price">€20,95</td>
+    <td class="fix"><input type="text" placeholder="prix correct (ex. 19,95)"></td>
+  </tr>
+  <tr data-id="pr31">
+    <td><img loading="lazy" decoding="async" src="../assets/products/somebymi.jpg" alt="Micro Pin Spot Patch"></td>
+    <td><span class="mono">pr31</span></td>
+    <td><div class="brand">Some By Mi</div><div class="name">Micro Pin Spot Patch</div></td>
+    <td>Gommages &amp; Masques</td>
+    <td class="price">€8,95</td>
+    <td class="fix"><input type="text" placeholder="prix correct (ex. 19,95)"></td>
+  </tr>
+  <tr data-id="pr32">
+    <td><img loading="lazy" decoding="async" src="../assets/products/goodaleye.jpg" alt="Green Tangerine Vita-C Eye Gel Patch"></td>
+    <td><span class="mono">pr32</span></td>
+    <td><div class="brand">Goodal</div><div class="name">Green Tangerine Vita-C Eye Gel Patch</div></td>
+    <td>Gommages &amp; Masques</td>
+    <td class="price">€21,95</td>
+    <td class="fix"><input type="text" placeholder="prix correct (ex. 19,95)"></td>
+  </tr>
+  <tr data-id="pr33">
+    <td><img loading="lazy" decoding="async" src="../assets/products/torrmask.jpg" alt="Dive-In Low Molecular HA Mask (10pcs)"></td>
+    <td><span class="mono">pr33</span></td>
+    <td><div class="brand">Torriden</div><div class="name">Dive-In Low Molecular HA Mask (10pcs)</div></td>
+    <td>Gommages &amp; Masques</td>
+    <td class="price">€16,95</td>
+    <td class="fix"><input type="text" placeholder="prix correct (ex. 19,95)"></td>
+  </tr>
+  <tr data-id="pr34">
+    <td><img loading="lazy" decoding="async" src="../assets/products/beplain.jpg" alt="Red Bean Collagen Pack To Foam Cleanser"></td>
+    <td><span class="mono">pr34</span></td>
+    <td><div class="brand">Beplain</div><div class="name">Red Bean Collagen Pack To Foam Cleanser</div></td>
+    <td>Démaquillants &amp; Nettoyants</td>
+    <td class="price">€14,95</td>
+    <td class="fix"><input type="text" placeholder="prix correct (ex. 19,95)"></td>
+  </tr>
+  <tr data-id="pr35">
+    <td><img loading="lazy" decoding="async" src="../assets/products/pyunkang.jpg" alt="ACNE Spot Patch Super Thin"></td>
+    <td><span class="mono">pr35</span></td>
+    <td><div class="brand">Pyunkang Yul</div><div class="name">ACNE Spot Patch Super Thin</div></td>
+    <td>Gommages &amp; Masques</td>
+    <td class="price">€6,95</td>
+    <td class="fix"><input type="text" placeholder="prix correct (ex. 19,95)"></td>
+  </tr>
+  <tr data-id="pr36">
+    <td><img loading="lazy" decoding="async" src="../assets/products/mixsooneye.jpg" alt="Cica-Hyal Hydrogel Eye Patch"></td>
+    <td><span class="mono">pr36</span></td>
+    <td><div class="brand">Mixsoon</div><div class="name">Cica-Hyal Hydrogel Eye Patch</div></td>
+    <td>Gommages &amp; Masques</td>
+    <td class="price">€22,95</td>
+    <td class="fix"><input type="text" placeholder="prix correct (ex. 19,95)"></td>
+  </tr>
+  <tr data-id="pr37">
+    <td><img loading="lazy" decoding="async" src="../assets/products/torrsoothe.jpg" alt="Dive-In Low Molecular HA Soothing Cream (Jar)"></td>
+    <td><span class="mono">pr37</span></td>
+    <td><div class="brand">Torriden</div><div class="name">Dive-In Low Molecular HA Soothing Cream (Jar)</div></td>
+    <td>Crèmes</td>
+    <td class="price">€21,95</td>
+    <td class="fix"><input type="text" placeholder="prix correct (ex. 19,95)"></td>
+  </tr>
+  <tr data-id="pr38">
+    <td><img loading="lazy" decoding="async" src="../assets/products/porexsome.jpg" alt="ReDRN Exosome Ampoule"></td>
+    <td><span class="mono">pr38</span></td>
+    <td><div class="brand">PoreXsome</div><div class="name">ReDRN Exosome Ampoule</div></td>
+    <td>Ampoules &amp; Sérums</td>
+    <td class="price">€38,95</td>
+    <td class="fix"><input type="text" placeholder="prix correct (ex. 19,95)"></td>
+  </tr>
+  <tr data-id="pr39">
+    <td><img loading="lazy" decoding="async" src="../assets/products/s1004amp55.jpg" alt="Madagascar Centella Asiatica Ampoule 55ml"></td>
+    <td><span class="mono">pr39</span></td>
+    <td><div class="brand">SKIN1004</div><div class="name">Madagascar Centella Asiatica Ampoule 55ml</div></td>
+    <td>Ampoules &amp; Sérums</td>
+    <td class="price">€27,95<br><s>€31,95</s></td>
+    <td class="fix"><input type="text" placeholder="prix correct (ex. 19,95)"></td>
+  </tr>
+  <tr data-id="pr40">
+    <td><img loading="lazy" decoding="async" src="../assets/products/s1004amp100.jpg" alt="Madagascar Centella Asiatica Ampoule 100ml"></td>
+    <td><span class="mono">pr40</span></td>
+    <td><div class="brand">SKIN1004</div><div class="name">Madagascar Centella Asiatica Ampoule 100ml</div></td>
+    <td>Ampoules &amp; Sérums</td>
+    <td class="price">€42,95<br><s>€48,95</s></td>
+    <td class="fix"><input type="text" placeholder="prix correct (ex. 19,95)"></td>
+  </tr>
+  <tr data-id="pr41">
+    <td><img loading="lazy" decoding="async" src="../assets/products/vtreedle300.jpg" alt="Reedle Shot 300 2-STEP Mask"></td>
+    <td><span class="mono">pr41</span></td>
+    <td><div class="brand">VT Cosmetics</div><div class="name">Reedle Shot 300 2-STEP Mask</div></td>
+    <td>Gommages &amp; Masques</td>
+    <td class="price">€38,95</td>
+    <td class="fix"><input type="text" placeholder="prix correct (ex. 19,95)"></td>
+  </tr>
+  <tr data-id="pr42">
+    <td><img loading="lazy" decoding="async" src="../assets/products/medicubeEye.jpg" alt="PDRN Pink Peptide Eye Cream"></td>
+    <td><span class="mono">pr42</span></td>
+    <td><div class="brand">Medicube</div><div class="name">PDRN Pink Peptide Eye Cream</div></td>
+    <td>Crèmes</td>
+    <td class="price">€36,95<br><s>€41,95</s></td>
+    <td class="fix"><input type="text" placeholder="prix correct (ex. 19,95)"></td>
+  </tr>
+  <tr data-id="pr43">
+    <td><img loading="lazy" decoding="async" src="../assets/products/rlhand.jpg" alt="Birch Juice Hand Cream"></td>
+    <td><span class="mono">pr43</span></td>
+    <td><div class="brand">Round Lab</div><div class="name">Birch Juice Hand Cream</div></td>
+    <td>Crèmes</td>
+    <td class="price">€11,95</td>
+    <td class="fix"><input type="text" placeholder="prix correct (ex. 19,95)"></td>
+  </tr>
+  <tr data-id="pr44">
+    <td><img loading="lazy" decoding="async" src="../assets/products/rlsun.jpg" alt="Birch Juice Moisturizing Sun Cream SPF50+ PA++++"></td>
+    <td><span class="mono">pr44</span></td>
+    <td><div class="brand">Round Lab</div><div class="name">Birch Juice Moisturizing Sun Cream SPF50+ PA++++</div></td>
+    <td>Solaires</td>
+    <td class="price">€22,95</td>
+    <td class="fix"><input type="text" placeholder="prix correct (ex. 19,95)"></td>
+  </tr>
+  <tr data-id="pr45">
+    <td><img loading="lazy" decoding="async" src="../assets/products/mixsoonHA.jpg" alt="Glacier Water Hyaluronic Acid Serum"></td>
+    <td><span class="mono">pr45</span></td>
+    <td><div class="brand">Mixsoon</div><div class="name">Glacier Water Hyaluronic Acid Serum</div></td>
+    <td>Ampoules &amp; Sérums</td>
+    <td class="price">€29,95</td>
+    <td class="fix"><input type="text" placeholder="prix correct (ex. 19,95)"></td>
+  </tr>
+  <tr data-id="pr46">
+    <td><img loading="lazy" decoding="async" src="../assets/products/numbu3.jpg" alt="No.3 Super Glowing Essence Toner"></td>
+    <td><span class="mono">pr46</span></td>
+    <td><div class="brand">Numbuzin</div><div class="name">No.3 Super Glowing Essence Toner</div></td>
+    <td>Lotions</td>
+    <td class="price">€25,95<br><s>€28,95</s></td>
+    <td class="fix"><input type="text" placeholder="prix correct (ex. 19,95)"></td>
+  </tr>
+  <tr data-id="pr47">
+    <td><img loading="lazy" decoding="async" src="../assets/products/marymay.jpg" alt="Niacinamide + Chaenomeles Sinensis Serum"></td>
+    <td><span class="mono">pr47</span></td>
+    <td><div class="brand">Mary&amp;May</div><div class="name">Niacinamide + Chaenomeles Sinensis Serum</div></td>
+    <td>Ampoules &amp; Sérums</td>
+    <td class="price">€19,95</td>
+    <td class="fix"><input type="text" placeholder="prix correct (ex. 19,95)"></td>
+  </tr>
+  <tr data-id="pr48">
+    <td><img loading="lazy" decoding="async" src="../assets/products/ilsoNose.jpg" alt="Natural Mild Clear Nose Pack"></td>
+    <td><span class="mono">pr48</span></td>
+    <td><div class="brand">ilso</div><div class="name">Natural Mild Clear Nose Pack</div></td>
+    <td>Gommages &amp; Masques</td>
+    <td class="price">€8,95</td>
+    <td class="fix"><input type="text" placeholder="prix correct (ex. 19,95)"></td>
+  </tr></tbody>
+  </table>
+
+  <h2 class="section-title">Coffrets routine</h2>
+  <table>
+    <thead><tr><th>Visuel</th><th>ID</th><th>Coffret</th><th>Type</th><th>Prix actuel</th><th>Prix correct</th></tr></thead>
+    <tbody>
+  <tr data-id="p-hydra" class="pack">
+    <td><div style="width:56px;height:56px;border-radius:8px;background:#e4edef;display:flex;align-items:center;justify-content:center;border:1px solid var(--border)"><span style="width:22px;height:22px;border-radius:50%;background:#8fadb6"></span></div></td>
+    <td><span class="mono">p-hydra</span></td>
+    <td><div class="brand">Coffret · Hydratation</div><div class="name">Pack Routine Hydratation</div><div class="contents"><span>Torriden Dive-In Low Molecular HA Serum</span><span>Torriden Dive-In Low Molecular HA Cream</span><span>Torriden Dive-In Low Molecular HA Mask</span></div></td>
+    <td>Coffret routine</td>
+    <td class="price">€40,95<br><s>€50,95</s></td>
+    <td class="fix"><input type="text" placeholder="prix correct"></td>
+  </tr>
+  <tr data-id="p-age" class="pack">
+    <td><div style="width:56px;height:56px;border-radius:8px;background:#ece0e4;display:flex;align-items:center;justify-content:center;border:1px solid var(--border)"><span style="width:22px;height:22px;border-radius:50%;background:#a98a98"></span></div></td>
+    <td><span class="mono">p-age</span></td>
+    <td><div class="brand">Coffret · Anti-Âge</div><div class="name">Pack Anti-Aging</div><div class="contents"><span>AXIS-Y Vegan Collagen Eye Serum</span><span>Celimax The Vita-A Retinal Shot Booster</span><span>Centellian 24 Madeca Cream Time Reverse</span></div></td>
+    <td>Coffret routine</td>
+    <td class="price">€49,95<br><s>€59,95</s></td>
+    <td class="fix"><input type="text" placeholder="prix correct"></td>
+  </tr>
+  <tr data-id="p-sens" class="pack">
+    <td><div style="width:56px;height:56px;border-radius:8px;background:#f1ddd6;display:flex;align-items:center;justify-content:center;border:1px solid var(--border)"><span style="width:22px;height:22px;border-radius:50%;background:#d2a096"></span></div></td>
+    <td><span class="mono">p-sens</span></td>
+    <td><div class="brand">Coffret · Peau Sensible</div><div class="name">Pack Peau Sensible</div><div class="contents"><span>Skinfood Carrot Carotene Calming Water Pad</span><span>Aestura Atobarrier 365 Cream</span><span>SKIN1004 Madagascar Centella Ampoule</span></div></td>
+    <td>Coffret routine</td>
+    <td class="price">€69,95<br><s>€79,95</s></td>
+    <td class="fix"><input type="text" placeholder="prix correct"></td>
+  </tr>
+  <tr data-id="p-imp" class="pack">
+    <td><div style="width:56px;height:56px;border-radius:8px;background:#e7ebdd;display:flex;align-items:center;justify-content:center;border:1px solid var(--border)"><span style="width:22px;height:22px;border-radius:50%;background:#94a47e"></span></div></td>
+    <td><span class="mono">p-imp</span></td>
+    <td><div class="brand">Coffret · Anti-imperfections</div><div class="name">Pack Anti-Imperfections</div><div class="contents"><span>Anua Heartleaf Pore Control Cleansing Oil</span><span>Dr. Althea 345 Relief Cream</span><span>Mary&amp;May Niacinamide + Chaenomeles Serum</span><span>Innisfree Super Volcanic Pore Clay Mask</span></div></td>
+    <td>Coffret routine</td>
+    <td class="price">€75,95<br><s>€85,95</s></td>
+    <td class="fix"><input type="text" placeholder="prix correct"></td>
+  </tr>
+  <tr data-id="p-glass" class="pack">
+    <td><div style="width:56px;height:56px;border-radius:8px;background:#e8e6f0;display:flex;align-items:center;justify-content:center;border:1px solid var(--border)"><span style="width:22px;height:22px;border-radius:50%;background:#a9a4c4"></span></div></td>
+    <td><span class="mono">p-glass</span></td>
+    <td><div class="brand">Coffret · Glass Skin</div><div class="name">Pack Glass Skin</div><div class="contents"><span>AXIS-Y Glass Skin Duo Set</span><span>Anua Rice 70 Glow Milky Toner</span><span>Medicube Deep Vita C Capsule Cream</span></div></td>
+    <td>Coffret routine</td>
+    <td class="price">€79,95<br><s>€89,95</s></td>
+    <td class="fix"><input type="text" placeholder="prix correct"></td>
+  </tr></tbody>
+  </table>
+</main>
+<script>
+function getFixes(){
+  const out=[]; document.querySelectorAll('tr[data-id]').forEach(tr=>{
+    const v=tr.querySelector('input').value.trim();
+    if(v){ out.push({id:tr.dataset.id, name:tr.querySelector('.name').textContent, current:tr.querySelector('.price').textContent.split('\n')[0].trim(), fix:v}); }
+  });
+  return out;
+}
+function updateCount(){ document.getElementById('fixCount').textContent = getFixes().length; }
+document.addEventListener('input', updateCount);
+document.addEventListener('input', () => localStorage.setItem('clow-price-fixes', JSON.stringify(Object.fromEntries(getFixes().map(f=>[f.id,f.fix])))));
+function loadDraft(){ const s=localStorage.getItem('clow-price-fixes'); if(!s) return alert('Aucun brouillon.'); const o=JSON.parse(s); document.querySelectorAll('tr[data-id]').forEach(tr=>{ const v=o[tr.dataset.id]; if(v) tr.querySelector('input').value=v; }); updateCount(); }
+function exportFixes(){
+  const fixes = getFixes(); if(!fixes.length) return alert('Aucune correction à exporter.');
+  const csv = 'id,name,current,fix\n' + fixes.map(f=>'"'+f.id+'","'+f.name.replace(/"/g,'""')+'","'+f.current+'","'+f.fix+'"').join('\n');
+  const blob = new Blob([csv],{type:'text/csv'});
+  const a = document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='clow-price-fixes.csv'; a.click();
+}
+loadDraft();
+</script>
+</body></html>

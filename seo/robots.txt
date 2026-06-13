@@ -1,0 +1,5 @@
+# Clow Skincare — robots.txt
+User-agent: *
+Allow: /
+
+Sitemap: https://clowskincare.com/sitemap.xml

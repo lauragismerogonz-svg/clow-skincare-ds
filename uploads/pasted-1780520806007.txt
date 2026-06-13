@@ -1,0 +1,5 @@
+omelette debug
+  error: You've hit your 5-hour session usage limit — try again in about 5 hours. This limit is shared with your other Claude usage.
+  project_id: d9685a5c-0bed-436b-a27b-f32144540628
+  chat_id: 3d2ead8e-2fc3-4fe1-a546-62a448fd1a72
+  time: 2026-06-03T16:06:51.862Z

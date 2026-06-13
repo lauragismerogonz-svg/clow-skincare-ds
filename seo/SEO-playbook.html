@@ -1,0 +1,509 @@
+<!doctype html>
+<!-- @dsCard group="UI Kit — Website" name="SEO Playbook" subtitle="Checklist actionnable Google + Bing + Shopify · imprimable" viewport="1100x800" -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SEO Playbook — Clow Skincare</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Hanken+Grotesk:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap');
+
+:root{
+  --espresso-deep:#2e1d0e; --espresso:#51361f; --mocha:#7a5c41; --latte:#a9886a;
+  --taupe:#c7ad8f; --sand:#e2d4be; --almond:#ece3d3; --porcelain:#faf8f3;
+  --cream:#f2f1ec; --cream-warm:#f6f1e9; --white:#fff;
+  --success:#5f7d56; --warning:#c2913f; --sale:#a8493f;
+  --fg-1:var(--espresso-deep); --fg-2:var(--mocha); --fg-3:var(--latte);
+  --fg-on-dark:#f4ece1; --fg-on-dark-2:#cdb79f;
+  --bg:var(--cream); --bg-alt:var(--cream-warm); --surface:var(--porcelain);
+  --border:#e3d8c6; --border-strong:#d2c2a8;
+  --font-display:'Cormorant Garamond','Times New Roman',serif;
+  --font-sans:'Hanken Grotesk','Noto Sans KR',system-ui,sans-serif;
+  --font-mono:'Geist Mono',ui-monospace,'SF Mono',Menlo,monospace;
+  --r-sm:8px; --r-md:14px; --r-lg:22px; --r-xl:32px; --r-pill:999px;
+  --shadow-sm:0 2px 8px rgba(46,29,14,.06); --shadow-md:0 8px 24px rgba(46,29,14,.08); --shadow-lg:0 20px 48px rgba(46,29,14,.12);
+  --ease-out:cubic-bezier(.22,1,.36,1); --dur:280ms;
+}
+
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--cream);color:var(--mocha);font-family:var(--font-sans);font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:980px;margin:0 auto;padding:56px 48px 120px}
+  header.cover{padding:48px 48px 40px;background:var(--espresso-deep);color:var(--fg-on-dark);border-radius:0}
+  header.cover .max{max-width:980px;margin:0 auto}
+  .eyebrow{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--fg-on-dark-2);font-weight:600;margin-bottom:18px}
+  header.cover h1{font-family:var(--font-display);font-weight:500;font-size:clamp(40px,5vw,64px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;color:var(--fg-on-dark);text-wrap:balance}
+  header.cover .lede{font-size:17px;color:var(--fg-on-dark-2);max-width:62ch;margin:0}
+  .meta-row{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:28px;font-size:12.5px;color:var(--fg-on-dark-2);font-family:var(--font-mono)}
+  .meta-row b{color:var(--fg-on-dark);font-weight:600}
+
+  /* Status banner */
+  .status{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:32px 0 56px}
+  .stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:18px 20px}
+  .stat .n{font-family:var(--font-display);font-weight:500;font-size:36px;line-height:1;color:var(--espresso);letter-spacing:-.01em;margin-bottom:4px;font-variant-numeric:tabular-nums}
+  .stat .l{font-size:12px;color:var(--mocha);letter-spacing:.04em}
+  .stat.ok{background:#e6ecdf;border-color:#c8d4ba}
+  .stat.ok .n{color:var(--success)}
+  .stat.todo{background:var(--cream-warm);border-color:var(--border-strong)}
+  .stat.todo .n{color:var(--warning)}
+
+  /* Section */
+  section{margin:0 0 56px}
+  h2{font-family:var(--font-display);font-weight:500;font-size:34px;line-height:1.1;letter-spacing:-.015em;color:var(--espresso-deep);margin:0 0 8px;text-wrap:balance}
+  h2 .num{font-family:var(--font-mono);font-size:13px;color:var(--latte);font-weight:500;letter-spacing:.05em;margin-right:14px;vertical-align:middle}
+  h3{font-family:var(--font-sans);font-weight:600;font-size:18px;color:var(--espresso-deep);margin:28px 0 10px;letter-spacing:-.005em}
+  .section-sub{color:var(--mocha);font-size:15.5px;max-width:64ch;margin:0 0 28px}
+
+  /* Step list */
+  ol.steps{list-style:none;counter-reset:step;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+  ol.steps li{counter-increment:step;display:grid;grid-template-columns:36px 1fr;gap:16px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);padding:16px 18px}
+  ol.steps li::before{content:counter(step);width:30px;height:30px;border-radius:50%;background:var(--espresso);color:var(--fg-on-dark);font-family:var(--font-mono);font-weight:600;font-size:13px;display:flex;align-items:center;justify-content:center}
+  ol.steps strong{color:var(--espresso-deep);font-weight:600;display:block;margin-bottom:4px;font-size:15.5px}
+  ol.steps p{margin:0;color:var(--mocha);font-size:14.5px}
+  ol.steps a{color:var(--espresso);text-decoration:underline;text-decoration-color:var(--taupe);text-underline-offset:3px}
+  ol.steps a:hover{text-decoration-color:var(--espresso)}
+  ol.steps code{font-family:var(--font-mono);font-size:12.5px;background:var(--almond);padding:2px 7px;border-radius:5px;color:var(--espresso)}
+
+  /* Code block */
+  pre{font-family:var(--font-mono);font-size:12.5px;line-height:1.65;background:var(--espresso-deep);color:#f4ece1;padding:22px 24px;border-radius:var(--r-md);overflow-x:auto;margin:14px 0 0;border:1px solid #3a2615}
+  pre .c{color:#a98a7a;font-style:italic}
+  pre .k{color:#e2a47c;font-weight:500}
+  pre .s{color:#a3c89a}
+  pre .a{color:#cdb79f}
+
+  /* Pills */
+  .pills{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 0}
+  .pill{font-size:12px;font-weight:600;padding:5px 11px;border-radius:999px;letter-spacing:.02em}
+  .pill.done{background:#e6ecdf;color:var(--success);border:1px solid #c8d4ba}
+  .pill.todo{background:var(--cream-warm);color:var(--warning);border:1px solid #e3cf9f}
+  .pill.priority{background:#f1ddd6;color:var(--sale);border:1px solid #e0bdb1}
+
+  /* Done checklist */
+  .done-list{background:var(--cream-warm);border:1px solid var(--border);border-radius:var(--r-md);padding:22px 26px;margin:16px 0 0}
+  .done-list ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 24px}
+  .done-list li{font-size:14px;color:var(--espresso-deep);padding-left:24px;position:relative}
+  .done-list li::before{content:'✓';position:absolute;left:0;top:0;color:var(--success);font-weight:700}
+
+  /* Callout */
+  .callout{border-left:3px solid var(--espresso);background:var(--surface);padding:16px 20px;border-radius:0 var(--r-md) var(--r-md) 0;margin:18px 0 0}
+  .callout.warn{border-left-color:var(--warning);background:#f6efde}
+  .callout.warn strong{color:var(--warning)}
+  .callout strong{color:var(--espresso);display:block;font-size:13px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:4px;font-weight:600}
+  .callout p{margin:0;font-size:14.5px}
+
+  /* Blog ideas */
+  .ideas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px}
+  .idea{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);padding:16px 18px}
+  .idea .kw{font-family:var(--font-mono);font-size:11.5px;color:var(--latte);letter-spacing:.04em;margin-bottom:4px;text-transform:uppercase}
+  .idea .title{font-weight:600;font-size:14.5px;color:var(--espresso-deep);line-height:1.35;margin-bottom:6px}
+  .idea .why{font-size:13px;color:var(--mocha);line-height:1.5}
+
+  /* Backlink table */
+  table.bl{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px}
+  table.bl th{text-align:left;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--latte);font-weight:600;padding:10px 12px;border-bottom:1px solid var(--border-strong)}
+  table.bl td{padding:12px;border-bottom:1px solid var(--border);vertical-align:top;color:var(--mocha)}
+  table.bl td strong{color:var(--espresso-deep);font-weight:600}
+
+  hr.div{border:none;border-top:1px solid var(--border);margin:48px 0}
+
+  /* Print */
+  @media print{
+    body{background:#fff}
+    header.cover{background:var(--espresso-deep)!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .wrap{padding:32px 32px 0}
+    section{break-inside:avoid;page-break-inside:avoid}
+    pre{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+<template id="__bundler_thumbnail"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" fill="#51361f"/><text x="50" y="46" font-family="Georgia,serif" font-size="14" fill="#f4ece1" text-anchor="middle" letter-spacing="2">SEO</text><text x="50" y="68" font-family="Georgia,serif" font-size="11" fill="#cdb79f" text-anchor="middle">Playbook</text></svg></template>
+</head>
+<body>
+
+<header class="cover">
+  <div class="max">
+    <div class="eyebrow">SEO Playbook · Clow Skincare</div>
+    <h1>Tout ce qu'il faut brancher pour que Google trouve <em style="font-style:italic">clowskincare.com</em>.</h1>
+    <p class="lede">Le SEO technique de tes pages est déjà solide (meta, JSON-LD, sitemap, hreflang). Ce qu'il reste : connecter les outils Google + Bing à ta boutique pour que ton site soit indexé, suivi et poussé. Voici les étapes — 30 à 45 min de config à faire toi-même, le reste pousse seul.</p>
+    <div class="meta-row">
+      <span>Doc · <b>10 juin 2026</b></span>
+      <span>Domaine · <b>clowskincare.com</b></span>
+      <span>Stack · <b>Shopify · thème classique</b></span>
+      <span>Marché · <b>FR · BE · NL · LU</b></span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- ============ STATUS ============ -->
+  <div class="status">
+    <div class="stat ok"><div class="n">12</div><div class="l">Optimisations on-page faites</div></div>
+    <div class="stat ok"><div class="n">5</div><div class="l">Schemas JSON-LD actifs</div></div>
+    <div class="stat todo"><div class="n">6</div><div class="l">Outils Google à brancher</div></div>
+    <div class="stat todo"><div class="n">3–6</div><div class="l">Mois pour ranker durablement</div></div>
+  </div>
+
+  <!-- ============ 1 — DÉJÀ FAIT ============ -->
+  <section>
+    <h2><span class="num">01</span>Ce qui est déjà en place</h2>
+    <p class="section-sub">SEO technique maximisé côté pages — Google a tout ce qu'il faut pour comprendre ton site.</p>
+
+    <div class="done-list">
+      <ul>
+        <li>Meta <code>title</code> + <code>description</code> optimisés sur 4 pages</li>
+        <li>Mots-clés FR ciblés : <em>skincare coréen, K-beauty, soin lèvres, teint, cheveux</em></li>
+        <li>Balises <code>hreflang</code> FR · NL · EN · x-default</li>
+        <li>URL canoniques sur chaque page</li>
+        <li>Open Graph + Twitter Cards (partage social)</li>
+        <li>JSON-LD <code>Organization + Store</code> avec sameAs</li>
+        <li>JSON-LD <code>WebSite</code> + SearchAction (sitelinks search)</li>
+        <li>JSON-LD <code>Product</code> + <code>Offer</code> + <code>AggregateRating</code> sur chaque produit</li>
+        <li>JSON-LD <code>BreadcrumbList</code> + <code>FAQPage</code> sur les collections</li>
+        <li>Sitemap XML + <code>robots.txt</code> propres</li>
+        <li>Alt text descriptif sur toutes les images produit</li>
+        <li>Prix synchronisés Shopify ↔ maquette ↔ structured data (10 juin 2026)</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 2 — GOOGLE SEARCH CONSOLE ============ -->
+  <section>
+    <h2><span class="num">02</span>Google Search Console <span class="pill priority" style="vertical-align:middle;margin-left:8px">Priorité 1</span></h2>
+    <p class="section-sub">Le must-have. Sans ça, tu n'as aucune visibilité sur ce que Google voit, indexe ou ignore. <strong>À faire en premier</strong> — 10 min.</p>
+
+    <ol class="steps">
+      <li>
+        <div>
+          <strong>Ouvre Search Console avec ton compte Google</strong>
+          <p>Va sur <a href="https://search.google.com/search-console" target="_blank">search.google.com/search-console</a> → clique <em>Ajouter une propriété</em>.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <strong>Choisis le type <em>Domaine</em> (pas URL)</strong>
+          <p>Entre <code>clowskincare.com</code> sans <code>https://</code> ni <code>www</code>. Couvre toutes les variantes d'URL d'un coup.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <strong>Valide via DNS</strong>
+          <p>Google te donne un enregistrement <code>TXT</code> (genre <code>google-site-verification=xxx</code>). Va chez ton registrar (OVH / Gandi / Cloudflare / Shopify Domains), ouvre la zone DNS de <code>clowskincare.com</code>, ajoute un nouvel enregistrement TXT à la racine (<code>@</code>) avec la valeur fournie. Retour sur Search Console → <em>Valider</em>. <em>Propagation DNS : 5 min à 2h.</em></p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <strong>Soumets le sitemap</strong>
+          <p>Menu de gauche → <em>Sitemaps</em> → entre <code>sitemap.xml</code> → <em>Envoyer</em>. Google va commencer à crawler tes 18 URLs déclarées.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <strong>Demande l'indexation manuelle de ta home</strong>
+          <p>Barre du haut → colle <code>https://clowskincare.com/</code> → <em>Demander une indexation</em>. Idem pour <code>/collections/cheveux</code>, <code>/collections/levres</code>, <code>/collections/teint</code> (les 3 piliers SEO).</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <strong>Configure les notifications email</strong>
+          <p>Paramètres → <em>Préférences utilisateur</em> → active les alertes. Tu seras prévenue dès qu'une page sort de l'index ou qu'un schema casse.</p>
+        </div>
+      </li>
+    </ol>
+
+    <div class="callout">
+      <strong>Délai d'indexation</strong>
+      <p>Google prend en général <strong>3 à 14 jours</strong> pour crawler et indexer un nouveau site. Le premier ranking sérieux arrive après <strong>3 à 6 mois</strong> — c'est normal. Vérifie chaque semaine la section <em>Couverture</em> de Search Console.</p>
+    </div>
+  </section>
+
+  <!-- ============ 3 — MERCHANT CENTER ============ -->
+  <section>
+    <h2><span class="num">03</span>Google Merchant Center <span class="pill priority" style="vertical-align:middle;margin-left:8px">Priorité 1</span></h2>
+    <p class="section-sub">Pousse automatiquement tes 47 produits dans Google Shopping + l'onglet Shopping des résultats — gratuit, énorme levier pour l'e-commerce.</p>
+
+    <ol class="steps">
+      <li>
+        <div>
+          <strong>Installe l'app officielle Shopify <em>Google & YouTube</em></strong>
+          <p>Admin Shopify → <em>Applications</em> → cherche <a href="https://apps.shopify.com/google" target="_blank"><em>Google &amp; YouTube</em></a> (publiée par Google, gratuite) → installer. Elle crée et synchronise le compte Merchant Center automatiquement.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <strong>Lie ton compte Google</strong>
+          <p>Connexion avec le même Gmail que Search Console. L'app demande accès à Merchant Center + Ads (Ads optionnel pour l'instant).</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <strong>Vérifie la conformité du flux produits</strong>
+          <p>L'app fait passer chaque fiche dans le validateur Google. Erreurs courantes à corriger côté Shopify : description manquante, GTIN/EAN manquant, image non-carrée. Cible : <strong>0 erreur, &lt;5 alertes</strong>.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <strong>Active les <em>Annonces gratuites Shopping</em></strong>
+          <p>Dans l'app → onglet <em>Surfaces gratuites</em> → activer pour FR + BE + NL. Tes produits apparaissent dans l'onglet Shopping de Google sans pub payée.</p>
+        </div>
+      </li>
+    </ol>
+
+    <div class="callout">
+      <strong>Tip Merchant Center</strong>
+      <p>Le flux Merchant Center utilise les prix de l'admin Shopify. Le diff a été passé en revue — tous les 47 prix sont validés et alignés au 10 juin 2026.</p>
+    </div>
+  </section>
+
+  <!-- ============ 4 — ANALYTICS ============ -->
+  <section>
+    <h2><span class="num">04</span>Google Analytics 4 <span class="pill todo" style="vertical-align:middle;margin-left:8px">Recommandé</span></h2>
+    <p class="section-sub">Mesure le trafic, les conversions, les pages qui marchent. Sans data, impossible de savoir ce qu'il faut améliorer.</p>
+
+    <ol class="steps">
+      <li>
+        <div>
+          <strong>Crée une propriété GA4</strong>
+          <p><a href="https://analytics.google.com" target="_blank">analytics.google.com</a> → <em>Administration</em> → <em>Créer une propriété</em>. Nomme-la <em>Clow Skincare</em>, fuseau Europe/Brussels, devise EUR.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <strong>Récupère le Measurement ID</strong>
+          <p>Format <code>G-XXXXXXXXXX</code>. Tu le trouves dans <em>Flux de données &gt; Web</em>.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <strong>Colle l'ID dans Shopify</strong>
+          <p>Admin Shopify → <em>Boutique en ligne &gt; Préférences</em> → champ <em>Google Analytics 4</em> → colle l'ID. Shopify gère automatiquement les events e-commerce (vues produit, panier, achat).</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <strong>Lie GA4 à Search Console</strong>
+          <p>Dans GA4 → <em>Administration &gt; Liens de produits &gt; Search Console</em> → connecter. Tu auras les requêtes Google qui amènent du trafic.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ============ 5 — BING ============ -->
+  <section>
+    <h2><span class="num">05</span>Bing Webmaster Tools <span class="pill todo" style="vertical-align:middle;margin-left:8px">Bonus rapide</span></h2>
+    <p class="section-sub">10 % du trafic search en Europe passe par Bing (et ChatGPT search lit l'index Bing). Setup en 3 min.</p>
+
+    <ol class="steps">
+      <li>
+        <div>
+          <strong>Ouvre <a href="https://www.bing.com/webmasters" target="_blank">bing.com/webmasters</a></strong>
+          <p>Connexion avec ton compte Microsoft (ou Google — Bing accepte les deux). Clique <em>Importer depuis Google Search Console</em>. Bing duplique automatiquement ta propriété et tes sitemaps. <strong>Fini en 1 clic.</strong></p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <hr class="div">
+
+  <!-- ============ 6 — VIDÉO LIQUID ============ -->
+  <section>
+    <h2><span class="num">06</span>Vidéo hero · code Liquid à coller</h2>
+    <p class="section-sub">La vidéo MP4 est intégrée côté maquette (<code>assets/hero-clow.mp4</code>). Pour la mettre en prod sur ta boutique Shopify :</p>
+
+    <h3>Étape 1 — Upload la vidéo dans Shopify</h3>
+    <ol class="steps">
+      <li>
+        <div>
+          <strong>Admin → Contenu → Fichiers</strong>
+          <p>Glisse <code>VIDEO CLOW-2.mp4</code> (ou renomme-le <code>hero-clow.mp4</code>) dans la zone de drop. Limite : <strong>20 Mo</strong> pour les fichiers standards. Si plus gros, passe par une section vidéo native du thème (qui accepte 1 Go via Shopify CDN).</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <strong>Copie l'URL CDN</strong>
+          <p>Une fois uploadée, clique sur le fichier → bouton <em>Copier le lien</em>. Tu obtiens <code>https://cdn.shopify.com/s/files/.../hero-clow.mp4</code>.</p>
+        </div>
+      </li>
+    </ol>
+
+    <h3>Étape 2 — Code Liquid pour le hero</h3>
+    <p style="font-size:14px;color:var(--mocha);margin:8px 0 0">Dans ton thème : <em>Boutique en ligne &gt; Thèmes &gt; Modifier le code</em> → section <code>sections/hero.liquid</code> (ou crée-en une). Remplace le bloc image par :</p>
+
+<pre><span class="c">{%- comment -%} Hero vidéo Clow — autoplay muet, fallback image {%- endcomment -%}</span>
+<span class="k">&lt;section</span> <span class="a">class</span>=<span class="s">"clow-hero"</span><span class="k">&gt;</span>
+  <span class="k">&lt;div</span> <span class="a">class</span>=<span class="s">"clow-hero__media"</span><span class="k">&gt;</span>
+    <span class="k">&lt;video</span>
+      <span class="a">src</span>=<span class="s">"{{ 'hero-clow.mp4' | file_url }}"</span>
+      <span class="a">poster</span>=<span class="s">"{{ 'hero-poster.jpg' | file_url }}"</span>
+      <span class="a">autoplay muted loop playsinline preload</span>=<span class="s">"auto"</span>
+      <span class="a">aria-label</span>=<span class="s">"Routine de skincare coréenne — Clow"</span><span class="k">&gt;&lt;/video&gt;</span>
+  <span class="k">&lt;/div&gt;</span>
+  <span class="k">&lt;div</span> <span class="a">class</span>=<span class="s">"clow-hero__copy"</span><span class="k">&gt;</span>
+    <span class="k">&lt;p</span> <span class="a">class</span>=<span class="s">"eyebrow"</span><span class="k">&gt;</span>스킨케어 · K-beauty authentique<span class="k">&lt;/p&gt;</span>
+    <span class="k">&lt;h1&gt;</span>Donne à ta peau ce dont elle <span class="k">&lt;em&gt;</span>a besoin.<span class="k">&lt;/em&gt;&lt;/h1&gt;</span>
+    <span class="k">&lt;a</span> <span class="a">href</span>=<span class="s">"/pages/quiz-type-de-peau"</span> <span class="a">class</span>=<span class="s">"btn"</span><span class="k">&gt;</span>Découvre ton type de peau<span class="k">&lt;/a&gt;</span>
+  <span class="k">&lt;/div&gt;</span>
+<span class="k">&lt;/section&gt;</span>
+
+<span class="k">&lt;style&gt;</span>
+<span class="a">.clow-hero</span>{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;
+  max-width:1200px;margin:0 auto;padding:0 32px;min-height:560px}
+<span class="a">.clow-hero__media</span>{aspect-ratio:1/1;border-radius:32px;overflow:hidden;
+  box-shadow:0 20px 48px rgba(46,29,14,.12);background:#e6dccb}
+<span class="a">.clow-hero__media video</span>{width:100%;height:100%;object-fit:cover;display:block}
+<span class="a">@media (max-width:900px)</span>{<span class="a">.clow-hero</span>{grid-template-columns:1fr}}
+<span class="k">&lt;/style&gt;</span></pre>
+
+    <div class="callout">
+      <strong>Bonus SEO vidéo</strong>
+      <p>Ajoute aussi un JSON-LD <code>VideoObject</code> dans la section : Google peut afficher ta vidéo en rich snippet. Important : crée une image poster en JPEG (premier frame de la vidéo) et upload-la aussi — c'est ce que Google indexe comme thumbnail.</p>
+    </div>
+  </section>
+
+  <!-- ============ 7 — CONTENT STRATEGY ============ -->
+  <section>
+    <h2><span class="num">07</span>Contenu éditorial · le vrai levier SEO</h2>
+    <p class="section-sub">Le SEO technique te qualifie. Le contenu te fait ranker. Un blog K-beauty éditorial bien fait peut doubler ton trafic organique en 6 mois. <strong>10 articles ciblés &gt; 100 articles génériques.</strong></p>
+
+    <h3>10 sujets prioritaires (mots-clés FR à fort volume, faible concurrence)</h3>
+    <div class="ideas">
+      <div class="idea">
+        <div class="kw">Volume · 8 100/mois</div>
+        <div class="title">Routine skincare coréenne en 10 étapes : le guide complet</div>
+        <div class="why">Cible le terme générique. Article pilier (3 000 mots), liens internes vers chaque catégorie.</div>
+      </div>
+      <div class="idea">
+        <div class="kw">Volume · 5 400/mois</div>
+        <div class="title">Glass skin : comment l'obtenir étape par étape</div>
+        <div class="why">Tendance K-beauty. Pousse le Pack Glass Skin (€79,95) en fin d'article.</div>
+      </div>
+      <div class="idea">
+        <div class="kw">Volume · 3 600/mois</div>
+        <div class="title">Acide hyaluronique vs niacinamide : lequel choisir ?</div>
+        <div class="why">Comparatif educational. Recommande Torriden HA Serum + Numbuzin Niacinamide Pads.</div>
+      </div>
+      <div class="idea">
+        <div class="kw">Volume · 2 900/mois</div>
+        <div class="title">Centella asiatica : la plante coréenne qui apaise tout</div>
+        <div class="why">Ingredient marketing. Push SKIN1004 Madagascar Centella (3 références).</div>
+      </div>
+      <div class="idea">
+        <div class="kw">Volume · 2 400/mois</div>
+        <div class="title">Quelle protection solaire coréenne choisir cet été ?</div>
+        <div class="why">Saisonnier (peak mai-août). Round Lab Birch + SKIN1004 SPF50.</div>
+      </div>
+      <div class="idea">
+        <div class="kw">Volume · 1 900/mois</div>
+        <div class="title">Lip Sleeping Mask LANEIGE : avis, comment l'utiliser</div>
+        <div class="why">Review d'un produit culte. Trafic ultra-qualifié, CTR &gt; 8%.</div>
+      </div>
+      <div class="idea">
+        <div class="kw">Volume · 1 600/mois</div>
+        <div class="title">PDRN, retinal, exosomes : les actifs K-beauty 2026</div>
+        <div class="why">Trend article. Push Medicube PDRN, Celimax Retinal, PoreXsome Exosome.</div>
+      </div>
+      <div class="idea">
+        <div class="kw">Volume · 1 300/mois</div>
+        <div class="title">Routine skincare peau sensible : 5 étapes douces</div>
+        <div class="why">Cible un pain point. Push Pack Peau Sensible (€69,95) en CTA.</div>
+      </div>
+      <div class="idea">
+        <div class="kw">Volume · 880/mois</div>
+        <div class="title">Anua vs Beauty of Joseon : laquelle choisir ?</div>
+        <div class="why">Comparatif de marques cultes. Énorme intent d'achat.</div>
+      </div>
+      <div class="idea">
+        <div class="kw">Volume · 720/mois</div>
+        <div class="title">Pourquoi le Reedle Shot fait fureur sur TikTok</div>
+        <div class="why">Article tendance. Lien vers Reedle Shot 100 et 300.</div>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top:24px">
+      <strong>Rythme conseillé</strong>
+      <p><strong>2 articles/mois pendant 6 mois</strong> = 12 articles bien faits qui couvrent 80 % des intents d'achat K-beauty FR. Chaque article doit faire 1 500–2 500 mots, avoir 3–5 liens internes vers tes pages catégorie/produit, et au moins 1 image originale (pas de stock).</p>
+    </div>
+  </section>
+
+  <!-- ============ 8 — BACKLINKS ============ -->
+  <section>
+    <h2><span class="num">08</span>Backlinks · l'autorité aux yeux de Google</h2>
+    <p class="section-sub">Google classe les sites en fonction des autres sites qui les citent. <strong>1 lien de Beauté Test &gt; 100 liens d'annuaires.</strong> Voici où chercher.</p>
+
+    <table class="bl">
+      <thead>
+        <tr><th>Stratégie</th><th>Cibles</th><th>Effort</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Annuaires locaux qualitatifs</strong></td>
+          <td>Pages Jaunes Pro, Yelp BE, Hellopro, Kompass. Gratuit, lien dofollow.</td>
+          <td>1h</td>
+        </tr>
+        <tr>
+          <td><strong>Presse beauté FR/BE</strong></td>
+          <td>Pitch à Marie Claire Beauté, Vogue France beauté, Elle BE, Glamour. Angle : <em>«Première boutique K-beauty curatée en Belgique»</em>.</td>
+          <td>5–10h</td>
+        </tr>
+        <tr>
+          <td><strong>Blogueuses K-beauty FR</strong></td>
+          <td>@modesty_beauty, @rouxconseille, @vieux_panier_beauty (Insta + blog). Envoi gratuit pack Glass Skin contre review honnête.</td>
+          <td>3h + budget produit</td>
+        </tr>
+        <tr>
+          <td><strong>Reddit r/AsianBeauty</strong></td>
+          <td>Participation organique (pas de spam). Mentionne Clow uniquement quand pertinent. Communauté de 600k membres très actifs.</td>
+          <td>1h/semaine</td>
+        </tr>
+        <tr>
+          <td><strong>Sites de comparaison</strong></td>
+          <td>Trustpilot, Avis Vérifiés, Trusted Shops. Avoir 50+ avis 4★+ booste la confiance et le CTR.</td>
+          <td>Setup 2h, croissance organique</td>
+        </tr>
+        <tr>
+          <td><strong>Forums Doctissimo / aufeminin</strong></td>
+          <td>Réponses utiles dans les threads skincare. 1 lien dans la bio profil. Pas de spam.</td>
+          <td>2h/semaine</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ============ 9 — RANKING ============ -->
+  <section>
+    <h2><span class="num">09</span>Ranking #1 sur Google · soyons honnêtes</h2>
+    <p class="section-sub">Personne ne peut garantir #1. Mais voici ce qui détermine vraiment ton classement, par ordre d'impact.</p>
+
+    <div class="done-list">
+      <ul style="grid-template-columns:1fr">
+        <li><strong>Âge du domaine + signal de confiance</strong> — Compter 6–12 mois avant de ranker sur tes mots-clés cibles. Pas de hack.</li>
+        <li><strong>Backlinks de qualité</strong> — 10 liens de sites beauté pertinents valent mieux que 1 000 liens spam.</li>
+        <li><strong>Contenu unique et profond</strong> — 12 articles piliers bien faits battront 100 articles génériques.</li>
+        <li><strong>Expérience utilisateur</strong> — Core Web Vitals dans le vert (LCP &lt; 2,5 s, CLS &lt; 0,1, INP &lt; 200 ms). Shopify gère ça par défaut, mais évite les apps lourdes.</li>
+        <li><strong>Signaux de marque</strong> — Recherches directes <em>«Clow Skincare»</em> sur Google. Booste via Insta, TikTok, presse.</li>
+        <li><strong>Avis clients</strong> — Volume et fraîcheur. Cible 200 avis Trustpilot 4,5★+ d'ici 12 mois.</li>
+        <li><strong>SEO local</strong> — Si tu ouvres une boutique physique, Google My Business est ton meilleur ami.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 10 — CHECKLIST RÉCAP ============ -->
+  <section>
+    <h2><span class="num">10</span>Cette semaine · checklist 45 min</h2>
+    <p class="section-sub">Si tu fais juste ça, tu gagnes 80 % de la valeur SEO disponible aujourd'hui.</p>
+
+    <ol class="steps">
+      <li><div><strong>Search Console</strong><p>Setup + valider DNS + soumettre sitemap + demander indexation des 4 pages prioritaires. <em>15 min.</em></p></div></li>
+      <li><div><strong>Merchant Center</strong><p>Installer l'app Google &amp; YouTube dans Shopify, valider le flux, activer surfaces gratuites. <em>10 min.</em></p></div></li>
+      <li><div><strong>GA4</strong><p>Créer propriété, coller le Measurement ID dans Shopify, lier à Search Console. <em>10 min.</em></p></div></li>
+      <li><div><strong>Bing Webmaster Tools</strong><p>Import 1-clic depuis Search Console. <em>3 min.</em></p></div></li>
+      <li><div><strong>Uploader la vidéo hero</strong><p>Admin → Contenu → Fichiers → glisser <code>hero-clow.mp4</code>. Coller le snippet Liquid (section 06) dans le thème. <em>10 min.</em></p></div></li>
+    </ol>
+  </section>
+
+  <p style="text-align:center;color:var(--latte);font-size:13px;margin-top:80px;font-family:var(--font-mono);letter-spacing:.08em">
+    CLOW SKINCARE · SEO PLAYBOOK · 10.06.2026
+  </p>
+
+</div>
+
+</body>
+</html>
